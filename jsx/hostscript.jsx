@@ -2963,13 +2963,14 @@ function exportjpgfile(filepath, timeflag) {
             var formattedDate = year + "/" + month + "/" + day + " " + hour + ":" + minute;
             for (var i = 0; i < texts.length; i++) {
                 if (texts[i].name == "出稿日期") {
-                    if (texts[i].parent instanceof Layer) {
-                        if (texts[i].parent.visible) {
+                    var parent = texts[i].parent;
+                    if (parent.typename === "Layer") {
+                        if (parent.visible) {
                             texts[i].contents = formattedDate;
                             var modify = true;
                         }
-                    } else if (texts[i].parent instanceof GroupItem) {
-                        if (texts[i].parent.layer.visible) {
+                    } else if (parent.typename === "GroupItem") {
+                        if (parent.layer && parent.layer.visible) {
                             texts[i].contents = formattedDate;
                             var modify = true;
                         }
