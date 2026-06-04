@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="css/topcoat-desktop-dark.min.css" />
+  <link id="hostStyle" rel="stylesheet" href="css/styles.css" />
+  <title>ai_plus</title>
+</head>
+
+<body class="hostElt">
+  <!-- hostBody-->
+  <div class="message message-hide" id="message_elt">
+    <!-- message-hide-->
+    please wait...
+  </div>
+
+  <div id="content">
+    <!--class="content-hide"-->
+    <div class="block">
+      <span>添加条码</span>
+    </div>
+    <div class="main">
+      <div class="block">
+        <div class="row" id="enter_code_row">
+          <input class="txt_fld hostTextarea" id="code_val" type="text" maxlength="50" placeholder="输入12位数字" />
+          <span class="label" id="check_digit">X</span>
+          <input class="hostButton" id="btn_gen" type="button" value="添加" />
+        </div>
+      </div>
+    </div>
+    <div class="settings-title" id="settings_title">
+      <!--&#9660;--><span class="settings-title-span settings-title-span_open">条码设置</span>
+    </div>
+    <div id="settings" class="">
+      <div class="block">
+        <div class="row">
+          <input class="ch_base" type="checkbox" id="ch_led" />
+          <span class="label lbl_table" id="lbl_led">静区指标(>)</span>
+          <input class="ch_base" type="checkbox" id="ch_center" />
+          <span class="label">中心放置</span>
+        </div>
+        <div class="row">
+          <input class="ch_base" type="checkbox" id="ch_add_bg" />
+          <span class="label lbl_table">外框矩形</span>
+          <input class="ch_base" type="checkbox" id="ch_select" />
+          <span class="label">选中条码</span>
+        </div>
+      </div>
+      <!-- <div class="block">
+        <div class="row">
+          <input class="ch_base" type="checkbox" id="ch_new_lay" />
+          <span class="label">添加条码到新层</span>
+        </div>
+        <div class="row">
+          <span class="label lbl_fld">图层名:</span>
+          <input class="txt_fld hostTextarea" id="lay_name_val" type="text" placeholder="输入新图层名称" disabled="disabled" />
+        </div>
+      </div> -->
+      <div class="block">
+        <div class="row">
+          <span class="label lbl_fld">线减细:</span>
+          <input class="txt_fld hostTextarea" id="reduce_val" type="number" min="-0.05" max="0.00" step="0.01"
+            value="0" />
+        </div>
+      </div>
+      <div class="block">
+        <div class="row">
+          <span class="" id="lbl_fonts">&Alpha;</span>
+          <select class="hostTextarea" name="fonts" id="sel_font">
+            <!--<option selected value=""></option>-->
+          </select>
+        </div>
+      </div>
+
+      <div class="row slave-buttons">
+        <input class="hostButton" type="button" id="btn_save" value="保存" />
+        <input class="hostButton" type="button" id="btn_defaults" value="默认" />
+        <input class="hostButton" type="button" id="btn_refresh" value="刷新" />
+      </div>
+    </div>
+    <div class="block">
+      <div class="row">
+        <input class="txt_fld hostTextarea" id="file_path" type="text" size="32" disabled="disabled"/>
+      </div>
+    </div>
+    <div class="settings-title" id="settings_title">
+      <!--&#9660;--><span class="settings-title-span settings-title-span_open">增强工具</span>
+    </div>
+    <div class="block">
+      <div class="row slave-buttons">
+        <input class="hostButton" type="button" id="btn_ArrayDuplicate" value="阵列复制" />
+        <input class="hostButton" type="button" id="btn_DrawLine" value="绘制线框" />
+        <input class="hostButton" type="button" id="btn_toFull" value="全角标点" />
+      </div>
+      <div class="row slave-buttons">
+        <input class="hostButton" type="button" id="btn_InsertTitle" value="插入标题" />
+        <input class="hostButton" type="button" id="btn_UpdateTitle" value="更新标题" />
+        <input class="hostButton" type="button" id="btn_toHalf" value="半角标点" />
+      </div>
+      <div class="row slave-buttons">
+        <input class="hostButton" type="button" id="btn_unAllGroup" value="取消编组" />
+        <input class="hostButton" type="button" id="btn_selectTextFrame" value="选择文字" />
+        <input class="hostButton" type="button" id="btn_ResizeToSize" value="修改尺寸" />
+      </div>
+      <div class="row slave-buttons">
+        <input class="hostButton" type="button" id="btn_aligntextfieldleft" value="段落靠左" />
+        <input class="hostButton" type="button" id="btn_aligntextfieldcenter" value="段落居中" />
+        <input class="hostButton" type="button" id="btn_aligntextfieldright" value="段落靠右" />
+      </div>
+      <div class="row slave-buttons">
+        <input class="hostButton" type="button" id="btn_EAN13minics2" value="添加条码" />
+        <input class="hostButton" type="button" id="btn_SelectFontText" value="按字体选择文本" />
+      </div>
+      <div class="row slave-buttons">
+        <input class="hostButton" type="button" id="btn_Specify" value="标注对象" />
+      </div>
+    </div>
+    <div class="row settings-title" id="settings_title">
+      <!--&#9660;--><span class="settings-title-span settings-title-span_open">导出设置</span>
+    </div>
+    <div class="block">
+      <div class="row">
+        <span class="label lbl_fld">路径名:</span>
+        <input class="txt_fld hostTextarea" id="export_path" type="text" />
+      </div>
+      <div class="row">
+        <span class="label lbl_fld">文件名:</span>
+        <input class="txt_fld hostTextarea" id="export_filename" type="text" />
+      </div>
+      <div class="row">
+        <input class="ch_base" type="checkbox" id="ch_filename_layername" />
+        <span class="label lbl_table">使用图层名</span>
+        <input class="ch_base" type="checkbox" id="ch_export_modifytime" />
+        <span class="label">不修改时间</span>
+      </div>
+      <div class="row slave-buttons">
+        <input class="hostButton" type="button" id="btn_path" value="浏览路径" />
+        <input class="hostButton" type="button" id="btn_exportfile" value="导出文件" />
+        <input class="hostButton" type="button" id="btn_exportselection" value="导出选定" />
+      </div>
+    </div>
+  </div>
+
+  <script src="js/libs/CSInterface.js"></script>
+  <script src="js/libs/jquery-2.0.2.min.js"></script>
+
+  <script src="js/themeManager.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
